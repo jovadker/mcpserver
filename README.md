@@ -363,8 +363,16 @@ With this MCP Server, you will able to fetch jokes from the following websites:
 If you want to run the server locally, make sure to run `npm install` in the root of the repository.
 
 For GPT-4.1 family life jokes, you need to set the following environment variables:
+
+**For OpenAI:**
 - `OPENAIAPIKEY`: Your OpenAI API key
-- `OPENAIENDPOINT`: Your OpenAI API endpoint (e.g., https://api.openai.com/v1)
+- `OPENAIENDPOINT`: Your OpenAI API endpoint (e.g., `https://api.openai.com/v1`)
+
+**For Azure OpenAI:**
+- `OPENAIAPIKEY`: Your Azure OpenAI API key
+- `OPENAIENDPOINT`: Your Azure OpenAI endpoint (e.g., `https://your-resource-name.openai.azure.com/openai/deployments/your-deployment-name`)
+
+Note: The implementation works with both OpenAI and Azure OpenAI endpoints using the same configuration pattern.
 
 After that you can run `npm run build` to build the server and `npm start` to start the server.
 
@@ -390,7 +398,7 @@ This tool retrieves a random Yo Mama Joke from [yomama-jokes.com](https://www.yo
 
 ### get-family-life-joke
 
-This tool generates child-friendly family life jokes using GPT-4.1. The jokes are about everyday family situations like bedtime, chores, siblings, pets, and family dinners. Requires `OPENAIAPIKEY` and `OPENAIENDPOINT` environment variables to be configured. If the API is unavailable, it falls back to pre-written family-friendly jokes.
+This tool generates child-friendly family life jokes using GPT-4.1. The jokes are about everyday family situations like bedtime, chores, siblings, pets, and family dinners. Supports both OpenAI and Azure OpenAI endpoints through the `OPENAIAPIKEY` and `OPENAIENDPOINT` environment variables. If the API is unavailable, it falls back to pre-written family-friendly jokes.
 
 ## Known issues and planned improvements
 
