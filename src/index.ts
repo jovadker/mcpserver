@@ -24,10 +24,37 @@ const server = new McpServer({
 });
 
 // Initialize OpenAI client
-const openai = new OpenAI({
+// Handle both OpenAI and Azure OpenAI endpoints
+let openaiConfig: any = {
   apiKey: process.env.OPENAIAPIKEY,
-  baseURL: process.env.OPENAIENDPOINT,
-});
+};
+
+if (process.env.OPENAIENDPOINT?.includes('openai.azure.com')) {
+  // Azure OpenAI configuration
+  const endpoint = process.env.OPENAIENDPOINT;
+  
+  // Extract base URL and deployment from the full endpoint
+  // Expected format: https://resource.openai.azure.com/openai/deployments/deployment-name/chat/completions?api-version=...
+  const baseUrlMatch = endpoint.match(/^(https:\/\/[^\/]+)/);
+  const deploymentMatch = endpoint.match(/\/deployments\/([^\/]+)/);
+  const apiVersionMatch = endpoint.match(/api-version=([^&]+)/);
+  
+  if (baseUrlMatch && deploymentMatch) {
+    openaiConfig.baseURL = baseUrlMatch[1];
+    openaiConfig.defaultQuery = { 'api-version': apiVersionMatch?.[1] || '2024-02-15-preview' };
+    openaiConfig.defaultHeaders = {
+      'api-key': process.env.OPENAIAPIKEY,
+    };
+  } else {
+    // Fallback to direct baseURL if parsing fails
+    openaiConfig.baseURL = process.env.OPENAIENDPOINT;
+  }
+} else {
+  // Standard OpenAI configuration
+  openaiConfig.baseURL = process.env.OPENAIENDPOINT;
+}
+
+const openai = new OpenAI(openaiConfig);
 
 // Get Chuck Norris joke tool
 const getChuckJoke = server.tool(
@@ -120,8 +147,18 @@ const getFamilyLifeJoke = server.tool(
         throw new Error("OpenAI API key or endpoint not configured");
       }
 
+      // Determine the model name based on the endpoint type
+      let modelName = "gpt-4";
+      if (process.env.OPENAIENDPOINT?.includes('openai.azure.com')) {
+        // For Azure OpenAI, extract deployment name from endpoint
+        const deploymentMatch = process.env.OPENAIENDPOINT.match(/\/deployments\/([^\/]+)/);
+        if (deploymentMatch) {
+          modelName = deploymentMatch[1];
+        }
+      }
+
       const completion = await openai.chat.completions.create({
-        model: "gpt-4",
+        model: modelName,
         messages: [
           {
             role: "system",

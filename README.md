@@ -370,9 +370,9 @@ For GPT-4.1 family life jokes, you need to set the following environment variabl
 
 **For Azure OpenAI:**
 - `OPENAIAPIKEY`: Your Azure OpenAI API key
-- `OPENAIENDPOINT`: Your Azure OpenAI endpoint (e.g., `https://your-resource-name.openai.azure.com/openai/deployments/your-deployment-name`)
+- `OPENAIENDPOINT`: Your full Azure OpenAI endpoint including deployment and API version (e.g., `https://your-resource-name.openai.azure.com/openai/deployments/your-deployment-name/chat/completions?api-version=2024-02-15-preview`)
 
-Note: The implementation works with both OpenAI and Azure OpenAI endpoints using the same configuration pattern.
+The implementation automatically detects Azure OpenAI endpoints and configures the client appropriately, extracting the deployment name and API version from the endpoint URL.
 
 After that you can run `npm run build` to build the server and `npm start` to start the server.
 
