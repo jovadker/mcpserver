@@ -358,8 +358,13 @@ With this MCP Server, you will able to fetch jokes from the following websites:
 - [chucknorris.io](https://api.chucknorris.io/)
 - [icanhazdadjoke.com](https://icanhazdadjoke.com/)
 - [yomama-jokes.com](https://www.yomama-jokes.com)
+- GPT-4.1 generated family life jokes (requires OpenAI API configuration)
 
 If you want to run the server locally, make sure to run `npm install` in the root of the repository.
+
+For GPT-4.1 family life jokes, you need to set the following environment variables:
+- `OPENAIAPIKEY`: Your OpenAI API key
+- `OPENAIENDPOINT`: Your OpenAI API endpoint (e.g., https://api.openai.com/v1)
 
 After that you can run `npm run build` to build the server and `npm start` to start the server.
 
@@ -382,6 +387,10 @@ This tool retrieves a random Dad Joke from [icanhazdadjoke.com](https://icanhazd
 ### get-yo-mama-joke
 
 This tool retrieves a random Yo Mama Joke from [yomama-jokes.com](https://www.yomama-jokes.com).
+
+### get-family-life-joke
+
+This tool generates child-friendly family life jokes using GPT-4.1. The jokes are about everyday family situations like bedtime, chores, siblings, pets, and family dinners. Requires `OPENAIAPIKEY` and `OPENAIENDPOINT` environment variables to be configured. If the API is unavailable, it falls back to pre-written family-friendly jokes.
 
 ## Known issues and planned improvements
 
