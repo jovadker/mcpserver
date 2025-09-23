@@ -71,4 +71,21 @@ jobs:
           app-name: 'jovadkermcp'
           slot-name: 'Production'
           package: .
+      
+      - name: 'Set App Service Environment Variables'
+        uses: azure/appservice-settings@v1
+        with:
+          app-name: 'jovadkermcp'
+          slot-name: 'Production'
+          app-settings-json: |
+            [
+              {
+                "name": "OPENAIAPIKEY",
+                "value": "${{ secrets.OPENAIAPIKEY }}"
+              },
+              {
+                "name": "OPENAIENDPOINT", 
+                "value": "${{ secrets.OPENAIENDPOINT }}"
+              }
+            ]
           
